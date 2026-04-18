@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Property {
+  id              Int      @id @default(autoincrement())
+  Address         String
+  Township        String
+  City            String
+  Country         String
+  FloorType       String
+  PropertyType    String
+  Bedrooms        Int
+  Bathrooms       Int
+  Area            String
+  Price           BigInt
+  PriceUnit       String
+  Description     String
+  SpecialFeatures String
+  Ownership       String
+  Image           String   @default("")
+  Latitude        Decimal  @db.Decimal(10, 8)
+  Longitude       Decimal  @db.Decimal(11, 8)
+  FurnishingType  String
+  createdAt       DateTime @default(now())
+}
