@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PropertiesIndexRouteImport } from './routes/properties/index'
+import { Route as LoginIndexRouteImport } from './routes/login/index'
 import { Route as PropertiesIdIndexRouteImport } from './routes/properties/$id/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
@@ -30,6 +31,11 @@ const PropertiesIndexRoute = PropertiesIndexRouteImport.update({
   path: '/properties/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginIndexRoute = LoginIndexRouteImport.update({
+  id: '/login/',
+  path: '/login/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PropertiesIdIndexRoute = PropertiesIdIndexRouteImport.update({
   id: '/properties/$id/',
   path: '/properties/$id/',
@@ -44,6 +50,7 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/login/': typeof LoginIndexRoute
   '/properties/': typeof PropertiesIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/properties/$id/': typeof PropertiesIdIndexRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/login': typeof LoginIndexRoute
   '/properties': typeof PropertiesIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/properties/$id': typeof PropertiesIdIndexRoute
@@ -59,6 +67,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/login/': typeof LoginIndexRoute
   '/properties/': typeof PropertiesIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/properties/$id/': typeof PropertiesIdIndexRoute
@@ -68,15 +77,23 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/login/'
     | '/properties/'
     | '/api/auth/$'
     | '/properties/$id/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/properties' | '/api/auth/$' | '/properties/$id'
+  to:
+    | '/'
+    | '/about'
+    | '/login'
+    | '/properties'
+    | '/api/auth/$'
+    | '/properties/$id'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/login/'
     | '/properties/'
     | '/api/auth/$'
     | '/properties/$id/'
@@ -85,6 +102,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  LoginIndexRoute: typeof LoginIndexRoute
   PropertiesIndexRoute: typeof PropertiesIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   PropertiesIdIndexRoute: typeof PropertiesIdIndexRoute
@@ -113,6 +131,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PropertiesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login/': {
+      id: '/login/'
+      path: '/login'
+      fullPath: '/login/'
+      preLoaderRoute: typeof LoginIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/properties/$id/': {
       id: '/properties/$id/'
       path: '/properties/$id'
@@ -133,6 +158,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  LoginIndexRoute: LoginIndexRoute,
   PropertiesIndexRoute: PropertiesIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   PropertiesIdIndexRoute: PropertiesIdIndexRoute,

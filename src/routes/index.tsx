@@ -5,14 +5,14 @@ import { useQuery } from '@tanstack/react-query'
 
 
 const getPropertiesForHome = createServerFn({ method: "GET" }).handler(() => {
-  return prisma.property.findMany({take:3});
+  return prisma.property.findMany({ take: 3 });
 })
 // const getPropertiesFn = useServerFn(getProperties);
 
 export const Route = createFileRoute('/')({
   component: App,
   loader: () => {
-    return getPropertiesForHome()  
+    return getPropertiesForHome()
 
   },
 })
@@ -27,11 +27,11 @@ function App() {
   // console.log(properties);
   return (
     <div className="bg-surface text-on-surface font-body selection:bg-accent-gold antialiased selection:text-white">
-      <header className="relative flex min-h-[921px] flex-col justify-center pt-20">
+      <header className="relative flex min-h-[820px] flex-col justify-center pt-20">
         <div className="absolute inset-0 z-0 overflow-hidden">
           <img
             alt="hero background"
-            className="h-full w-full scale-100 transform object-fill"
+            className="h-full w-full scale-100 transform object-cover "
             data-alt="ultra high end modern architectural villa at dusk, vast glass panels, sharp geometric lines, infinity edge pool reflecting subtle dramatic lighting, cinematic, 8k resolution, photorealistic"
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEupR2D5wGJrBqdT_CDDUOEY6Pa3pNcVPUiVx7gLOIaQ3YbQnyfpolIl0ncsOyLCkjkONXDccTTJlzhWy13TGhowEDk5Ksh-qDG2u_UyygALiMmRW061dn9-wIPVtOb61_PqVS_6AkNjlsdiUtds40zpVIODEFmWl1n4u08y95jfOKqTu5vGt9yFFRg-4XFtt-NDXbsXU8iO-8-FNdhwUpUVIi1T3rFpO2CCgcGzS5tLEnzP02qeS1yWgORDQFNVi_f-IaZyHP0p6x"
           />
@@ -126,7 +126,7 @@ function App() {
                 Featured Assets
               </h2>
               <h3 className="font-headline text-on-surface text-5xl font-extrabold tracking-tight">
-                The Architectural Collection 
+                The Architectural Collection
               </h3>
             </div>
             <a
@@ -139,7 +139,7 @@ function App() {
               </span>
             </a>
           </div>
-           
+
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
             {isLoading ? (
               <div className="col-span-12 py-20 text-center text-on-surface-variant italic">
@@ -277,7 +277,7 @@ function App() {
               </>
             )}
           </div>
-        
+
         </div>
       </section>
     </div>

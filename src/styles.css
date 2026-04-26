@@ -32,6 +32,7 @@
   --on-tertiary-container: #43341b;
   --outline-variant: #e2e8f0;
   --accent-gold: #c5a059;
+  --error: #ba1a1a;
 
   --muted: oklch(0.967 0.001 286.375);
   --muted-foreground: oklch(0.552 0.016 285.938);
@@ -140,6 +141,8 @@
   --color-on-tertiary-container: var(--on-tertiary-container);
   --color-outline-variant: var(--outline-variant);
   --color-accent-gold: var(--accent-gold);
+  --color-error:var(--error);
+
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);

@@ -1,4 +1,4 @@
-import { Link,useLocation } from '@tanstack/react-router'
+import { Link, useLocation } from '@tanstack/react-router'
 import BetterAuthHeader from '../integrations/better-auth/header-user.tsx'
 import ThemeToggle from './ThemeToggle'
 
@@ -38,7 +38,7 @@ export default function Header() {
             >
               Insights
             </Link>
-             <Link
+            <Link
               className={`text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low/50 flex h-20 items-center px-4 font-medium transition-colors duration-300 ease-in-out ${isActivePage('/properties') ? 'border-b-2 text-on-surface font-semibold' : ''}`}
               to="/properties"
             >
@@ -50,9 +50,9 @@ export default function Header() {
           <button className="text-accent-gold hover:bg-surface-container-low/80 hidden rounded-lg px-5 py-2.5 font-semibold transition-all duration-300 ease-in-out md:block">
             List Property
           </button>
-          <button className="bg-primary text-on-primary hover:bg-primary-container rounded-lg px-7 py-2.5 font-semibold shadow-sm transition-all duration-300 ease-in-out">
+          <Link to='/login' className="bg-primary text-on-primary hover:bg-primary-container rounded-lg px-7 py-2.5 font-semibold shadow-sm transition-all duration-300 ease-in-out">
             Sign In
-          </button>
+          </Link>
         </div>
       </div>
     </nav>
