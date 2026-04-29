@@ -31,17 +31,17 @@ export type PropertyAvgAggregateOutputType = {
   Bedrooms: number | null
   Bathrooms: number | null
   Price: number | null
-  Latitude: number | null
-  Longitude: number | null
+  Latitude: runtime.Decimal | null
+  Longitude: runtime.Decimal | null
 }
 
 export type PropertySumAggregateOutputType = {
   id: number | null
   Bedrooms: number | null
   Bathrooms: number | null
-  Price: number | null
-  Latitude: number | null
-  Longitude: number | null
+  Price: bigint | null
+  Latitude: runtime.Decimal | null
+  Longitude: runtime.Decimal | null
 }
 
 export type PropertyMinAggregateOutputType = {
@@ -55,14 +55,14 @@ export type PropertyMinAggregateOutputType = {
   Bedrooms: number | null
   Bathrooms: number | null
   Area: string | null
-  Price: number | null
+  Price: bigint | null
   PriceUnit: string | null
   Description: string | null
   SpecialFeatures: string | null
   Ownership: string | null
   Image: string | null
-  Latitude: number | null
-  Longitude: number | null
+  Latitude: runtime.Decimal | null
+  Longitude: runtime.Decimal | null
   FurnishingType: string | null
   createdAt: Date | null
 }
@@ -78,14 +78,14 @@ export type PropertyMaxAggregateOutputType = {
   Bedrooms: number | null
   Bathrooms: number | null
   Area: string | null
-  Price: number | null
+  Price: bigint | null
   PriceUnit: string | null
   Description: string | null
   SpecialFeatures: string | null
   Ownership: string | null
   Image: string | null
-  Latitude: number | null
-  Longitude: number | null
+  Latitude: runtime.Decimal | null
+  Longitude: runtime.Decimal | null
   FurnishingType: string | null
   createdAt: Date | null
 }
@@ -300,14 +300,14 @@ export type PropertyGroupByOutputType = {
   Bedrooms: number
   Bathrooms: number
   Area: string
-  Price: number
+  Price: bigint
   PriceUnit: string
   Description: string
   SpecialFeatures: string
   Ownership: string
   Image: string
-  Latitude: number
-  Longitude: number
+  Latitude: runtime.Decimal
+  Longitude: runtime.Decimal
   FurnishingType: string
   createdAt: Date
   _count: PropertyCountAggregateOutputType | null
@@ -346,14 +346,14 @@ export type PropertyWhereInput = {
   Bedrooms?: Prisma.IntFilter<"Property"> | number
   Bathrooms?: Prisma.IntFilter<"Property"> | number
   Area?: Prisma.StringFilter<"Property"> | string
-  Price?: Prisma.IntFilter<"Property"> | number
+  Price?: Prisma.BigIntFilter<"Property"> | bigint | number
   PriceUnit?: Prisma.StringFilter<"Property"> | string
   Description?: Prisma.StringFilter<"Property"> | string
   SpecialFeatures?: Prisma.StringFilter<"Property"> | string
   Ownership?: Prisma.StringFilter<"Property"> | string
   Image?: Prisma.StringFilter<"Property"> | string
-  Latitude?: Prisma.FloatFilter<"Property"> | number
-  Longitude?: Prisma.FloatFilter<"Property"> | number
+  Latitude?: Prisma.DecimalFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  Longitude?: Prisma.DecimalFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   FurnishingType?: Prisma.StringFilter<"Property"> | string
   createdAt?: Prisma.DateTimeFilter<"Property"> | Date | string
 }
@@ -395,14 +395,14 @@ export type PropertyWhereUniqueInput = Prisma.AtLeast<{
   Bedrooms?: Prisma.IntFilter<"Property"> | number
   Bathrooms?: Prisma.IntFilter<"Property"> | number
   Area?: Prisma.StringFilter<"Property"> | string
-  Price?: Prisma.IntFilter<"Property"> | number
+  Price?: Prisma.BigIntFilter<"Property"> | bigint | number
   PriceUnit?: Prisma.StringFilter<"Property"> | string
   Description?: Prisma.StringFilter<"Property"> | string
   SpecialFeatures?: Prisma.StringFilter<"Property"> | string
   Ownership?: Prisma.StringFilter<"Property"> | string
   Image?: Prisma.StringFilter<"Property"> | string
-  Latitude?: Prisma.FloatFilter<"Property"> | number
-  Longitude?: Prisma.FloatFilter<"Property"> | number
+  Latitude?: Prisma.DecimalFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  Longitude?: Prisma.DecimalFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   FurnishingType?: Prisma.StringFilter<"Property"> | string
   createdAt?: Prisma.DateTimeFilter<"Property"> | Date | string
 }, "id">
@@ -449,14 +449,14 @@ export type PropertyScalarWhereWithAggregatesInput = {
   Bedrooms?: Prisma.IntWithAggregatesFilter<"Property"> | number
   Bathrooms?: Prisma.IntWithAggregatesFilter<"Property"> | number
   Area?: Prisma.StringWithAggregatesFilter<"Property"> | string
-  Price?: Prisma.IntWithAggregatesFilter<"Property"> | number
+  Price?: Prisma.BigIntWithAggregatesFilter<"Property"> | bigint | number
   PriceUnit?: Prisma.StringWithAggregatesFilter<"Property"> | string
   Description?: Prisma.StringWithAggregatesFilter<"Property"> | string
   SpecialFeatures?: Prisma.StringWithAggregatesFilter<"Property"> | string
   Ownership?: Prisma.StringWithAggregatesFilter<"Property"> | string
   Image?: Prisma.StringWithAggregatesFilter<"Property"> | string
-  Latitude?: Prisma.FloatWithAggregatesFilter<"Property"> | number
-  Longitude?: Prisma.FloatWithAggregatesFilter<"Property"> | number
+  Latitude?: Prisma.DecimalWithAggregatesFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  Longitude?: Prisma.DecimalWithAggregatesFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   FurnishingType?: Prisma.StringWithAggregatesFilter<"Property"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Property"> | Date | string
 }
@@ -471,14 +471,14 @@ export type PropertyCreateInput = {
   Bedrooms: number
   Bathrooms: number
   Area: string
-  Price: number
+  Price: bigint | number
   PriceUnit: string
   Description: string
   SpecialFeatures: string
   Ownership: string
   Image?: string
-  Latitude?: number
-  Longitude?: number
+  Latitude: runtime.Decimal | runtime.DecimalJsLike | number | string
+  Longitude: runtime.Decimal | runtime.DecimalJsLike | number | string
   FurnishingType: string
   createdAt?: Date | string
 }
@@ -494,14 +494,14 @@ export type PropertyUncheckedCreateInput = {
   Bedrooms: number
   Bathrooms: number
   Area: string
-  Price: number
+  Price: bigint | number
   PriceUnit: string
   Description: string
   SpecialFeatures: string
   Ownership: string
   Image?: string
-  Latitude?: number
-  Longitude?: number
+  Latitude: runtime.Decimal | runtime.DecimalJsLike | number | string
+  Longitude: runtime.Decimal | runtime.DecimalJsLike | number | string
   FurnishingType: string
   createdAt?: Date | string
 }
@@ -516,14 +516,14 @@ export type PropertyUpdateInput = {
   Bedrooms?: Prisma.IntFieldUpdateOperationsInput | number
   Bathrooms?: Prisma.IntFieldUpdateOperationsInput | number
   Area?: Prisma.StringFieldUpdateOperationsInput | string
-  Price?: Prisma.IntFieldUpdateOperationsInput | number
+  Price?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   PriceUnit?: Prisma.StringFieldUpdateOperationsInput | string
   Description?: Prisma.StringFieldUpdateOperationsInput | string
   SpecialFeatures?: Prisma.StringFieldUpdateOperationsInput | string
   Ownership?: Prisma.StringFieldUpdateOperationsInput | string
   Image?: Prisma.StringFieldUpdateOperationsInput | string
-  Latitude?: Prisma.FloatFieldUpdateOperationsInput | number
-  Longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  Latitude?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  Longitude?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   FurnishingType?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -539,14 +539,14 @@ export type PropertyUncheckedUpdateInput = {
   Bedrooms?: Prisma.IntFieldUpdateOperationsInput | number
   Bathrooms?: Prisma.IntFieldUpdateOperationsInput | number
   Area?: Prisma.StringFieldUpdateOperationsInput | string
-  Price?: Prisma.IntFieldUpdateOperationsInput | number
+  Price?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   PriceUnit?: Prisma.StringFieldUpdateOperationsInput | string
   Description?: Prisma.StringFieldUpdateOperationsInput | string
   SpecialFeatures?: Prisma.StringFieldUpdateOperationsInput | string
   Ownership?: Prisma.StringFieldUpdateOperationsInput | string
   Image?: Prisma.StringFieldUpdateOperationsInput | string
-  Latitude?: Prisma.FloatFieldUpdateOperationsInput | number
-  Longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  Latitude?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  Longitude?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   FurnishingType?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -562,14 +562,14 @@ export type PropertyCreateManyInput = {
   Bedrooms: number
   Bathrooms: number
   Area: string
-  Price: number
+  Price: bigint | number
   PriceUnit: string
   Description: string
   SpecialFeatures: string
   Ownership: string
   Image?: string
-  Latitude?: number
-  Longitude?: number
+  Latitude: runtime.Decimal | runtime.DecimalJsLike | number | string
+  Longitude: runtime.Decimal | runtime.DecimalJsLike | number | string
   FurnishingType: string
   createdAt?: Date | string
 }
@@ -584,14 +584,14 @@ export type PropertyUpdateManyMutationInput = {
   Bedrooms?: Prisma.IntFieldUpdateOperationsInput | number
   Bathrooms?: Prisma.IntFieldUpdateOperationsInput | number
   Area?: Prisma.StringFieldUpdateOperationsInput | string
-  Price?: Prisma.IntFieldUpdateOperationsInput | number
+  Price?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   PriceUnit?: Prisma.StringFieldUpdateOperationsInput | string
   Description?: Prisma.StringFieldUpdateOperationsInput | string
   SpecialFeatures?: Prisma.StringFieldUpdateOperationsInput | string
   Ownership?: Prisma.StringFieldUpdateOperationsInput | string
   Image?: Prisma.StringFieldUpdateOperationsInput | string
-  Latitude?: Prisma.FloatFieldUpdateOperationsInput | number
-  Longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  Latitude?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  Longitude?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   FurnishingType?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -607,14 +607,14 @@ export type PropertyUncheckedUpdateManyInput = {
   Bedrooms?: Prisma.IntFieldUpdateOperationsInput | number
   Bathrooms?: Prisma.IntFieldUpdateOperationsInput | number
   Area?: Prisma.StringFieldUpdateOperationsInput | string
-  Price?: Prisma.IntFieldUpdateOperationsInput | number
+  Price?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   PriceUnit?: Prisma.StringFieldUpdateOperationsInput | string
   Description?: Prisma.StringFieldUpdateOperationsInput | string
   SpecialFeatures?: Prisma.StringFieldUpdateOperationsInput | string
   Ownership?: Prisma.StringFieldUpdateOperationsInput | string
   Image?: Prisma.StringFieldUpdateOperationsInput | string
-  Latitude?: Prisma.FloatFieldUpdateOperationsInput | number
-  Longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  Latitude?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  Longitude?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   FurnishingType?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -718,12 +718,20 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type FloatFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type BigIntFieldUpdateOperationsInput = {
+  set?: bigint | number
+  increment?: bigint | number
+  decrement?: bigint | number
+  multiply?: bigint | number
+  divide?: bigint | number
+}
+
+export type DecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -840,14 +848,14 @@ export type $PropertyPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     Bedrooms: number
     Bathrooms: number
     Area: string
-    Price: number
+    Price: bigint
     PriceUnit: string
     Description: string
     SpecialFeatures: string
     Ownership: string
     Image: string
-    Latitude: number
-    Longitude: number
+    Latitude: runtime.Decimal
+    Longitude: runtime.Decimal
     FurnishingType: string
     createdAt: Date
   }, ExtArgs["result"]["property"]>
@@ -1283,14 +1291,14 @@ export interface PropertyFieldRefs {
   readonly Bedrooms: Prisma.FieldRef<"Property", 'Int'>
   readonly Bathrooms: Prisma.FieldRef<"Property", 'Int'>
   readonly Area: Prisma.FieldRef<"Property", 'String'>
-  readonly Price: Prisma.FieldRef<"Property", 'Int'>
+  readonly Price: Prisma.FieldRef<"Property", 'BigInt'>
   readonly PriceUnit: Prisma.FieldRef<"Property", 'String'>
   readonly Description: Prisma.FieldRef<"Property", 'String'>
   readonly SpecialFeatures: Prisma.FieldRef<"Property", 'String'>
   readonly Ownership: Prisma.FieldRef<"Property", 'String'>
   readonly Image: Prisma.FieldRef<"Property", 'String'>
-  readonly Latitude: Prisma.FieldRef<"Property", 'Float'>
-  readonly Longitude: Prisma.FieldRef<"Property", 'Float'>
+  readonly Latitude: Prisma.FieldRef<"Property", 'Decimal'>
+  readonly Longitude: Prisma.FieldRef<"Property", 'Decimal'>
   readonly FurnishingType: Prisma.FieldRef<"Property", 'String'>
   readonly createdAt: Prisma.FieldRef<"Property", 'DateTime'>
 }
